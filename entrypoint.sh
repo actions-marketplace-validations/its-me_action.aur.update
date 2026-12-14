@@ -66,6 +66,8 @@ else
 
   echo "New release: ${_current_pkgver} -> ${_new_pkgver}"
   sed -i "s/^pkgver=.*/pkgver=${_new_pkgver}/" PKGBUILD
+  # a new upstream version always starts at pkgrel 1
+  sed -i "s/^pkgrel=.*/pkgrel=1/" PKGBUILD
   # PKGBUILDs whose upstream tag isn't just prefix+pkgver keep the literal tag in _tag
   sed -i "s/^_tag=.*/_tag=${_latest_tag}/" PKGBUILD
   chown -R builder .
